@@ -1,45 +1,53 @@
 # FlightDealFinder
 
-A Vercel-ready Next.js starter website for a flight discovery project.
+Premium responsive Next.js flight-discovery website for **flightsdealfinder.com**.
 
 ## Included
-- Responsive homepage and navigation
-- Flight search form with airport/city autocomplete suggestions
-- One-way and round-trip selector, date, passenger and cabin fields
-- Flights, About, Contact, Disclaimer, Privacy Policy, Terms and Cancellation/Refund pages
-- Basic SEO metadata
+- Original FlightDealFinder logo asset and branded responsive header
+- Refined navigation alignment, mobile menu and Deals / Destinations dropdowns
+- Premium flight-search panel at the top of every page
+- Round-trip / one-way selector, airport suggestions, swap route, dates, travelers and cabin class
+- Home, deals, domestic and international destinations, individual destination pages
+- About, Contact, Privacy Policy, Terms, Cancellation & Refund, Cookie Policy, Disclaimer and Advertisement Disclosure pages
+- Footer with business address and policy navigation
 
-## Important: live flight data is not connected
-The current search form is a front-end starter. It validates the form and explains where a flight-search API must be connected. It does **not** fetch live fares, schedules, seat availability or create bookings.
+## Business details included
+7900 N Stadium Dr, Unit 256, Houston, TX 77030, United States
 
-To enable real results, choose a flight-data provider (for example, an authorised airline/GDS/aggregator API), obtain credentials, and implement a server-side Next.js Route Handler. Keep API secrets in Vercel Environment Variables; never expose private keys in browser code. Confirm provider licensing, rate limits, booking permissions and commercial terms.
+The phone number was not provided, so the header is configured to show a professional “Speak with our team” prompt until you add it.
+
+## Add your phone number
+Copy `.env.example` to `.env.local` and set:
+
+```env
+NEXT_PUBLIC_BUSINESS_PHONE=+1XXXXXXXXXX
+```
+
+Use your actual verified number. Restart the local server after changing environment variables. Add the same variable in Vercel under Project → Settings → Environment Variables, then redeploy.
 
 ## Run locally
-Requires Node.js 20.9 or later.
+Requires Node.js 20.9 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
-Open http://localhost:3000
+Open http://localhost:3000.
 
-## Build
+## Production build
+
 ```bash
 npm run build
+npm start
 ```
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repository.
-2. Sign in at https://vercel.com and choose Add New → Project.
-3. Import the repository. Vercel should detect Next.js automatically.
-4. Keep the default build settings and click Deploy.
-5. To connect your domain, open Project → Settings → Domains and add the domain you own. Follow the DNS records Vercel displays at your domain registrar.
+## Deploy
+Push the complete project to GitHub, import the repository at https://vercel.com/new, choose Next.js and deploy. Build command: `npm run build`.
 
-## Before public launch
-- Confirm that you own/control `flightdealfinder.com` (or replace it with your actual domain).
-- Replace the template legal text with terms reviewed for your business, actual data collection, jurisdiction, analytics/cookies and affiliate relationships.
-- Add real contact details and a working contact-form destination.
-- Add a flight API and test its terms, price freshness, currency, taxes and booking hand-off.
-- Add a cookie consent mechanism if non-essential cookies/analytics are enabled.
-- Add a real privacy contact and operator/business identity.
-# FlightDealFinde
+## Important before launch
+- Connect the Amadeus API using secure server-side route handlers and Vercel environment variables. The current search form is a UI prototype and does not retrieve live fares or issue tickets.
+- Connect the contact form to a verified email or form service; its current submission is local only.
+- Review policy copy and business/legal details with an appropriate professional before launch.
+- Add the verified phone number and any support email you want publicly displayed.
+
+TheFondTravels was used only as a high-level layout reference. This project uses its own branding, generated logo and independently written UI copy.

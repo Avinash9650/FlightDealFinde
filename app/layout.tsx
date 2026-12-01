@@ -1,26 +1,9 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: { default: "FlightDealFinder | Find better flight deals", template: "%s | FlightDealFinder" },
-  description: "Discover flight options, compare travel ideas and find your next journey with FlightDealFinder.",
-  metadataBase: new URL("https://flightdealfinder.com"),
-};
-
-const nav = [["Home","/"],["Flights","/flights"],["About","/about"],["Contact","/contact"]];
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>
-    <header className="site-header"><div className="nav-wrap">
-      <Link className="brand" href="/"><span className="brand-mark">✈</span><span>FlightDeal<span className="brand-accent">Finder</span></span></Link>
-      <nav>{nav.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</nav>
-      <Link className="nav-cta" href="/#search">Find flights <span>↗</span></Link>
-    </div></header>
-    <main>{children}</main>
-    <footer className="footer"><div className="footer-inner">
-      <div><Link className="brand footer-brand" href="/"><span className="brand-mark">✈</span><span>FlightDeal<span className="brand-accent">Finder</span></span></Link><p>Explore your next journey with confidence.</p><small>Flight information and prices should always be confirmed with the selected provider.</small></div>
-      <div className="footer-links"><strong>Explore</strong><Link href="/flights">Flights</Link><Link href="/about">About us</Link><Link href="/contact">Contact</Link></div>
-      <div className="footer-links"><strong>Information</strong><Link href="/disclaimer">Disclaimer</Link><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms">Terms & conditions</Link><Link href="/cancellation-refund">Cancellation & refund</Link></div>
-    </div><div className="copyright">© {new Date().getFullYear()} FlightDealFinder. All rights reserved.</div></footer>
-  </body></html>;
-}
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Image from 'next/image';
+import './globals.css';
+import SiteHeader from '../components/SiteHeader';
+import FlightSearch from '../components/FlightSearch';
+export const metadata:Metadata={title:{default:'FlightDealFinder | Find your next flight',template:'%s | FlightDealFinder'},description:'Discover domestic and international flight options, explore destinations and plan your next journey with FlightDealFinder.',metadataBase:new URL('https://flightsdealfinder.com'),openGraph:{title:'FlightDealFinder | Find your next flight',description:'Explore flight options and discover your next destination.',url:'https://flightsdealfinder.com',siteName:'FlightDealFinder',type:'website'}};
+const phone=process.env.NEXT_PUBLIC_BUSINESS_PHONE||'';
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><SiteHeader/><FlightSearch/><main>{children}</main><footer className="site-footer"><div className="footer-grid"><div className="footer-about"><Link className="footer-brand" href="/"><Image src="/flightdealfinder-logo.png" alt="FlightDealFinder" width={278} height={92}/></Link><p>Discover new places. Explore flight options. Plan your next journey with confidence.</p><div className="business-address"><b>BUSINESS ADDRESS</b><span>7900 N Stadium Dr, Unit 256</span><span>Houston, TX 77030, United States</span></div>{phone&&<div className="footer-call"><span>TRAVEL ASSISTANCE</span><a href={`tel:${phone.replace(/[^+\d]/g,'')}`}>{phone}</a></div>}</div><div className="footer-col"><b>Explore flight deals</b><Link href="/deals">All Flight Deals</Link><Link href="/deals/domestic-flights">Domestic Flights</Link><Link href="/deals/international-flights">International Flights</Link><Link href="/deals/business-class-flights">Business Class</Link><Link href="/deals/cheap-flights-deals">Cheap Flights</Link><Link href="/deals/round-trip-flights">Round Trip Flights</Link></div><div className="footer-col"><b>International destinations</b>{[['London','london'],['Paris','paris'],['Rome','rome'],['Dubai','dubai'],['Istanbul','istanbul'],['Tokyo','tokyo']].map(([n,s])=><Link key={s} href={'/destinations/'+s}>{n}</Link>)}</div><div className="footer-col"><b>Discover the United States</b>{[['New York City','new-york-city'],['Los Angeles','los-angeles'],['Las Vegas','las-vegas'],['San Francisco','san-francisco'],['Miami','miami'],['Orlando','orlando']].map(([n,s])=><Link key={s} href={'/destinations/'+s}>{n}</Link>)}</div></div><div className="footer-bottom"><div className="policy-links"><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms">Terms & Conditions</Link><Link href="/cancellation-refund">Cancellation & Refund</Link><Link href="/cookie-policy">Cookie Policy</Link><Link href="/disclaimer">Disclaimer</Link><Link href="/advertisement-disclosure">Advertisement Disclosure</Link></div><span>© {new Date().getFullYear()} FlightDealFinder. All rights reserved.</span></div></footer></body></html>}
